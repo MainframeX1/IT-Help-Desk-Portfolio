@@ -22,15 +22,17 @@ Each project will include:
 
 ## Technical Projects
 
+
 | Project | Status |
 |---|---|
-| Windows Administration | In Progress |
-| Network Troubleshooting | Planned |
+| [Windows Administration](./01-Windows-Administration/) | In Progress |
+| [Network Troubleshooting](./02-Network-Troubleshooting/) | Fundamentals Completed |
 | Help Desk Ticket Resolution | Planned |
 | Virtual Machine Administration | Planned |
 | Active Directory | Planned |
 | PowerShell Automation | Planned |
 | Identity and Access Management | Planned |
+
 
 ## Technical Skills in Development
 
