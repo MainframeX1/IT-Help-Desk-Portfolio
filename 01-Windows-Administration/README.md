@@ -77,3 +77,21 @@ Successfully collected and interpreted workstation information without modifying
 In Progress
 
 Additional exercises will cover process management, Windows services, user account administration, and event logs.
+
+
+## Supporting Evidence
+
+Personal information has been redacted for privacy.
+
+### Workstation and User Identification
+
+
+![Hostname and Whoami Results](screenshots/hostname-whoami%20%281%29.png)
+
+
+### Windows System Diagnostics
+
+![System Information Results](screenshots/systeminfo.png)
+
+
+
