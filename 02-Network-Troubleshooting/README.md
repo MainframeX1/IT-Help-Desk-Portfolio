@@ -112,27 +112,27 @@ Personal information and identifying network details have been redacted for priv
 
 ### Network Configuration
 
-![IP Configuration](screenshots/ipconfig.png)
+![IP Configuration](Screenshots/ipconfig.png)
 
 ### Local Network Connectivity
 
-![Default Gateway Test](screenshots/ping-gateway.png)
+![Default Gateway Test](Screenshots/ping-gateway.png)
 
 ### External Network Connectivity
 
-![External Connectivity Test](screenshots/ping-external.png)
+![External Connectivity Test](Screenshots/ping-external.png)
 
 ### DNS Name Resolution
 
-![Domain Connectivity Test](screenshots/ping-domain.png)
+![Domain Connectivity Test](Screenshots/ping-domain.png)
 
 ### DNS Lookup
 
-![DNS Lookup Results](screenshots/nslookup.png)
+![DNS Lookup Results](Screenshots/nslookup.png)
 
 ### Network Route Analysis
 
-![Traceroute Results](screenshots/tracert.png)
+![Traceroute Results](Screenshots/tracert.png)
 
 ## Follow-Up Diagnostic Testing
 
