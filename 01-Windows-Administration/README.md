@@ -94,4 +94,101 @@ Personal information has been redacted for privacy.
 ![System Information Results](screenshots/systeminfo.png)
 
 
+## Process Management & Troubleshooting
+
+### Objective
+
+Identify, monitor, and manage running Windows processes using Command Prompt and Task Manager to develop practical IT support and troubleshooting skills.
+
+### Tools Used
+
+- Windows Command Prompt
+- Windows Task Manager
+- Tasklist
+- Taskkill
+
+### Process Identification
+
+Command:
+
+`tasklist`
+
+Successfully identified running applications, background processes, system processes, process IDs (PIDs), and memory utilization.
+
+![Running Processes](screenshots/tasklist.png)
+
+### CPU Utilization Analysis
+
+Used Windows Task Manager to sort running processes by CPU utilization and identify applications consuming processing resources.
+
+Observed overall CPU utilization of 7%.
+
+![CPU Utilization](screenshots/task-manager-cpu.png)
+
+### Memory Utilization Analysis
+
+Sorted running processes by memory utilization to identify applications consuming system memory.
+
+Observed overall memory utilization of 47%. Microsoft Edge was the highest listed memory-consuming application at the time of this observation.
+
+![Memory Utilization](screenshots/task-manager-memory.png)
+
+### Process Filtering
+
+Used the following commands to isolate specific running applications:
+
+`tasklist /FI "IMAGENAME eq msedge.exe"`
+
+`tasklist /FI "IMAGENAME eq steam.exe"`
+
+Successfully identified application-specific processes, process IDs, and memory usage.
+
+![Process Filtering](screenshots/tasklist-filter.png)
+
+### Process Termination and Troubleshooting
+
+Launched Notepad as a controlled test application.
+
+Identified two Notepad processes using:
+
+`tasklist /FI "IMAGENAME eq notepad.exe"`
+
+Attempted to terminate a specific process using:
+
+`taskkill /PID 24132`
+
+The initial termination attempt failed because the process required forced termination.
+
+Applied the following corrective action:
+
+`taskkill /F /PID 24132`
+
+Successfully terminated the targeted process.
+
+Verified the result by running:
+
+`tasklist /FI "IMAGENAME eq notepad.exe"`
+
+Confirmed that the targeted process was no longer running while the other Notepad process remained active.
+
+![Process Termination and Verification](screenshots/taskkill-verification.png)
+
+### Lessons Learned
+
+- Identify running applications and system processes.
+- Analyze CPU and memory utilization.
+- Filter processes using executable names.
+- Identify individual processes using PIDs.
+- Interpret command-line error messages.
+- Perform targeted process termination.
+- Verify corrective actions after troubleshooting.
+- Understand the importance of saving user data before forcibly terminating applications.
+- Avoid terminating critical Windows system processes.
+
+### Exercise Status
+
+Completed successfully.
+
+
+
 
