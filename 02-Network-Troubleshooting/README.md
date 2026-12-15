@@ -104,3 +104,48 @@ Successfully performed baseline network diagnostics and verified connectivity.
 Fundamentals completed.
 
 Simulated network failure and resolution exercises will be added in future labs.
+
+
+## Supporting Evidence
+
+Personal information and identifying network details have been redacted for privacy.
+
+### Network Configuration
+
+![IP Configuration](screenshots/ipconfig.png)
+
+### Local Network Connectivity
+
+![Default Gateway Test](screenshots/ping-gateway.png)
+
+### External Network Connectivity
+
+![External Connectivity Test](screenshots/ping-external.png)
+
+### DNS Name Resolution
+
+![Domain Connectivity Test](screenshots/ping-domain.png)
+
+### DNS Lookup
+
+![DNS Lookup Results](screenshots/nslookup.png)
+
+### Network Route Analysis
+
+![Traceroute Results](screenshots/tracert.png)
+
+## Follow-Up Diagnostic Testing
+
+Additional diagnostic testing confirmed:
+
+- Local gateway connectivity: 0% packet loss
+- External connectivity: 0% packet loss
+- External ping average latency: 12 ms
+- Domain ping average latency: 13 ms
+- Successful IPv4 and IPv6 DNS resolution
+- Destination reached in 8 network hops
+
+Network latency and routing may vary between tests.
+
+
+
