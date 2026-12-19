@@ -190,5 +190,122 @@ Confirmed that the targeted process was no longer running while the other Notepa
 Completed successfully.
 
 
+---
+
+## Windows Service Management & Troubleshooting
+
+### Objective
+
+Develop practical experience identifying, inspecting, managing, and troubleshooting Windows services using the Services Management Console and Command Prompt.
+
+### Tools Used
+
+- Windows Services Management Console
+- Command Prompt (Administrator)
+- Windows Service Control (SC)
+- Windows 11
+
+### Service Identification
+
+Opened the Windows Services Management Console using:
+
+```cmd
+services.msc
+```
+
+Reviewed installed services, operational statuses, startup types, and service descriptions.
+
+![Windows Services Overview](screenshots/windows-services.png)
+
+### Print Spooler Inspection
+
+Identified and inspected the Print Spooler service, which manages print jobs and communication with printers.
+
+Service configuration:
+
+- Display Name: Print Spooler
+- Service Name: Spooler
+- Startup Type: Automatic
+- Initial Status: Running
+- Executable: spoolsv.exe
+
+![Print Spooler Properties](screenshots/print-spooler-properties.png)
+
+### Baseline Diagnostic Testing
+
+Verified the initial operational status using:
+
+```cmd
+sc query spooler
+```
+
+Confirmed that the service was running before introducing a simulated failure.
+
+![Print Spooler Query](screenshots/print-spooler-query.png)
+
+### Simulated Help Desk Scenario
+
+A user reports being unable to print documents from a Windows workstation.
+
+To simulate a service-related printing issue, the Print Spooler service was intentionally stopped.
+
+```cmd
+sc stop spooler
+```
+
+A repeated stop command returned Windows error 1062, indicating that the service was no longer running.
+
+The service status was verified using:
+
+```cmd
+sc query spooler
+```
+
+Result: STATE 1 — STOPPED
+
+### Resolution
+
+Restored the Print Spooler service using:
+
+```cmd
+sc start spooler
+```
+
+The service initially reported START_PENDING.
+
+Performed a follow-up diagnostic query:
+
+```cmd
+sc query spooler
+```
+
+Final results:
+
+- Service Status: RUNNING
+- Windows Exit Code: 0
+- Service Exit Code: 0
+- Service successfully restored
+
+![Print Spooler Troubleshooting](screenshots/print-spooler-troubleshooting.png)
+
+### Lessons Learned
+
+- Identify Windows services and their operational purposes.
+- Differentiate between service names and display names.
+- Understand service startup types and operational states.
+- Use administrative privileges to manage Windows services.
+- Interpret Windows service error codes.
+- Diagnose and restore stopped services.
+- Verify service recovery before closing a support ticket.
+- Document troubleshooting procedures and supporting evidence.
+
+### Lab Outcome
+
+Successfully simulated, diagnosed, and resolved a Windows service interruption. Service recovery was verified through command-line diagnostics.
+
+Physical printer functionality was not tested during this lab.
+
+
+
 
 
