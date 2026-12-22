@@ -306,6 +306,342 @@ Successfully simulated, diagnosed, and resolved a Windows service interruption. 
 Physical printer functionality was not tested during this lab.
 
 
+---
+
+## Event Viewer & Log Analysis
+
+### Objective
+
+Develop practical experience investigating Windows system and application errors, identifying service failures, correlating event logs with command-line diagnostics, and assessing end-user impact.
+
+### Tools Used
+
+- Windows Event Viewer
+- Windows Services Management Console
+- Command Prompt (Administrator)
+- Windows Service Control (SC)
+
+### Incident Description
+
+During a routine review of Windows System logs, recurring Epic Online Services termination errors were identified.
+
+### Initial Event Log Analysis
+
+Identified the following event information:
+
+- Log Name: System
+- Source: Service Control Manager
+- Event ID: 7024
+- Service: Epic Online Services
+- Service-Specific Error Code: 75
+
+### Service Identification
+
+Identified the internal service name using:
+
+```cmd
+sc getkeyname "Epic Online Services"
+```
+
+Result: EpicOnlineServices
+
+### Service Status and Configuration
+
+Inspected the service status using:
+
+```cmd
+sc query EpicOnlineServices
+```
+
+Initial results:
+
+- Service Status: STOPPED
+- Windows Exit Code: 1066
+- Service Exit Code: 75
+
+Inspected the service configuration using:
+
+```cmd
+sc qc EpicOnlineServices
+```
+
+Configuration findings:
+
+- Startup Type: DEMAND_START (Manual)
+- Service Account: LocalSystem
+
+### Service Startup Testing
+
+Attempted to manually start the service using an elevated Command Prompt:
+
+```cmd
+sc start EpicOnlineServices
+```
+
+The service initially reported START_PENDING.
+
+Performed a follow-up status check:
+
+```cmd
+sc query EpicOnlineServices
+```
+
+Results:
+
+- Service Status: STOPPED
+- Windows Exit Code: 1066
+- Service Exit Code: 77
+
+### Event Correlation
+
+Returned to Windows Event Viewer and identified a newly generated Event ID 7024 containing service-specific error code 77.
+
+This confirmed that the manual service startup attempt generated a corresponding System event log entry.
+
+### Application Log Investigation
+
+Filtered Windows Application logs to investigate potentially related errors.
+
+Identified a separate application crash:
+
+- Event ID: 1000
+- Source: Application Error
+- Faulting Application: EACefSubProcess.exe
+- Faulting Module: KERNELBASE.dll
+- Exception Code: 0xe0000008
+
+No connection between the EA application crash and Epic Online Services was established.
+
+Searched the filtered Application logs for Epic-related entries. No matching results were found.
+
+### Investigation Findings
+
+- Recurring Epic Online Services termination errors were identified.
+- Service-specific error codes 75 and 77 were recorded.
+- The service was configured for manual startup.
+- Manual service startup did not maintain a running state.
+- Command-line diagnostic results were correlated with System event logs.
+- No Epic-related entries were found within the filtered Application logs.
+- The underlying cause of the service termination remains unconfirmed.
+
+### Functional Testing
+
+Performed application functionality testing to determine end-user impact.
+
+| Test | Result |
+|---|---|
+| Epic Games Launcher startup | Passed |
+| Fortnite startup | Passed |
+| Account authentication | Passed |
+| Online matchmaking | Passed |
+| Connection and service error checks | Passed |
+
+### Incident Assessment
+
+- Incident ID: INC-001
+- Priority: Low
+- User Impact: None observed during testing
+- Root Cause: Unconfirmed
+- Incident Status: Monitoring recommended
+
+### Resolution and Recommendations
+
+No user-facing functionality issues were observed during testing.
+
+No additional corrective action was performed because the application remained functional.
+
+Continued monitoring is recommended. Further investigation or escalation would be appropriate if service errors begin affecting application functionality.
+
+### Lessons Learned
+
+- Navigate and filter Windows event logs.
+- Identify event IDs and error sources.
+- Inspect Windows service configurations.
+- Interpret service-specific exit codes.
+- Correlate command-line diagnostics with event logs.
+- Distinguish potentially unrelated application errors.
+- Assess end-user impact before implementing corrective actions.
+- Avoid unnecessary system modifications.
+- Document incident findings and escalation recommendations.
+
+### Lab Outcome
+
+Successfully investigated a Windows service termination incident using Event Viewer and command-line diagnostic tools.
+
+Completed functional testing and determined that no immediate corrective action was necessary based on the observed user experience.
+
+The underlying service error remains unresolved and is recommended for monitoring.
+
+---
+
+## Event Viewer & Log Analysis
+
+### Objective
+
+Develop practical experience investigating Windows system and application errors, identifying service failures, correlating event logs with command-line diagnostics, and assessing end-user impact.
+
+### Tools Used
+
+- Windows Event Viewer
+- Windows Services Management Console
+- Command Prompt (Administrator)
+- Windows Service Control (SC)
+
+### Incident Description
+
+During a routine review of Windows System logs, recurring Epic Online Services termination errors were identified.
+
+### Initial Event Log Analysis
+
+Identified the following event information:
+
+- Log Name: System
+- Source: Service Control Manager
+- Event ID: 7024
+- Service: Epic Online Services
+- Service-Specific Error Code: 75
+
+### Service Identification
+
+Identified the internal service name using:
+
+```cmd
+sc getkeyname "Epic Online Services"
+```
+
+Result: EpicOnlineServices
+
+### Service Status and Configuration
+
+Inspected the service status using:
+
+```cmd
+sc query EpicOnlineServices
+```
+
+Initial results:
+
+- Service Status: STOPPED
+- Windows Exit Code: 1066
+- Service Exit Code: 75
+
+Inspected the service configuration using:
+
+```cmd
+sc qc EpicOnlineServices
+```
+
+Configuration findings:
+
+- Startup Type: DEMAND_START (Manual)
+- Service Account: LocalSystem
+
+### Service Startup Testing
+
+Attempted to manually start the service using an elevated Command Prompt:
+
+```cmd
+sc start EpicOnlineServices
+```
+
+The service initially reported START_PENDING.
+
+Performed a follow-up status check:
+
+```cmd
+sc query EpicOnlineServices
+```
+
+Results:
+
+- Service Status: STOPPED
+- Windows Exit Code: 1066
+- Service Exit Code: 77
+
+### Event Correlation
+
+Returned to Windows Event Viewer and identified a newly generated Event ID 7024 containing service-specific error code 77.
+
+This confirmed that the manual service startup attempt generated a corresponding System event log entry.
+
+### Application Log Investigation
+
+Filtered Windows Application logs to investigate potentially related errors.
+
+Identified a separate application crash:
+
+- Event ID: 1000
+- Source: Application Error
+- Faulting Application: EACefSubProcess.exe
+- Faulting Module: KERNELBASE.dll
+- Exception Code: 0xe0000008
+
+No connection between the EA application crash and Epic Online Services was established.
+
+Searched the filtered Application logs for Epic-related entries. No matching results were found.
+
+### Investigation Findings
+
+- Recurring Epic Online Services termination errors were identified.
+- Service-specific error codes 75 and 77 were recorded.
+- The service was configured for manual startup.
+- Manual service startup did not maintain a running state.
+- Command-line diagnostic results were correlated with System event logs.
+- No Epic-related entries were found within the filtered Application logs.
+- The underlying cause of the service termination remains unconfirmed.
+
+### Functional Testing
+
+Performed application functionality testing to determine end-user impact.
+
+| Test | Result |
+|---|---|
+| Epic Games Launcher startup | Passed |
+| Fortnite startup | Passed |
+| Account authentication | Passed |
+| Online matchmaking | Passed |
+| Connection and service error checks | Passed |
+
+### Incident Assessment
+
+- Incident ID: INC-001
+- Priority: Low
+- User Impact: None observed during testing
+- Root Cause: Unconfirmed
+- Incident Status: Monitoring recommended
+
+### Resolution and Recommendations
+
+No user-facing functionality issues were observed during testing.
+
+No additional corrective action was performed because the application remained functional.
+
+Continued monitoring is recommended. Further investigation or escalation would be appropriate if service errors begin affecting application functionality.
+
+### Lessons Learned
+
+- Navigate and filter Windows event logs.
+- Identify event IDs and error sources.
+- Inspect Windows service configurations.
+- Interpret service-specific exit codes.
+- Correlate command-line diagnostics with event logs.
+- Distinguish potentially unrelated application errors.
+- Assess end-user impact before implementing corrective actions.
+- Avoid unnecessary system modifications.
+- Document incident findings and escalation recommendations.
+
+### Lab Outcome
+
+Successfully investigated a Windows service termination incident using Event Viewer and command-line diagnostic tools.
+
+Completed functional testing and determined that no immediate corrective action was necessary based on the observed user experience.
+
+The underlying service error remains unresolved and is recommended for monitoring.
+
+
+
+
+
 
 
 
