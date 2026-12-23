@@ -25,7 +25,7 @@ Each project will include:
 
 | Project | Status |
 |---|---|
-| [Windows Administration](./01-Windows-Administration/) | In Progress |
+| [Windows Administration](./01-Windows-Administration/) | Fundamentals Completed |
 | [Network Troubleshooting](./02-Network-Troubleshooting/) | Fundamentals Completed |
 | Help Desk Ticket Resolution | Planned |
 | Virtual Machine Administration | Planned |
