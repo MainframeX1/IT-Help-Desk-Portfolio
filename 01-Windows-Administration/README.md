@@ -639,6 +639,50 @@ Completed functional testing and determined that no immediate corrective action 
 The underlying service error remains unresolved and is recommended for monitoring.
 
 
+### Supporting Evidence
+
+The following screenshots document the investigation, diagnostic commands, and event log findings.
+
+#### 1. Initial System Log Investigation
+
+![Windows System Logs](screenshots/event-viewer-system.png)
+
+#### 2. Initial Service Termination Error
+
+![Event ID 7024 - Error 75](screenshots/event-viewer-service-error-75.png)
+
+#### 3. Service Identification and Status
+
+![Epic Online Services Query](screenshots/epic-service-query.png)
+
+#### 4. Service Configuration
+
+![Epic Online Services Configuration](screenshots/epic-service-configuration.png)
+
+#### 5. Manual Service Startup Testing
+
+![Service Startup Test](screenshots/epic-service-start-test.png)
+
+#### 6. Follow-up Service Termination Error
+
+![Event ID 7024 - Error 77](screenshots/event-viewer-service-error-77.png)
+
+#### 7. Application Log Investigation
+
+![Application Error - Event ID 1000](screenshots/event-viewer-application-error-1000.png)
+
+#### 8. Application Log Search
+
+![Epic Application Log Search](screenshots/event-viewer-epic-search-no-results.png)
+
+### Privacy and Security
+
+Personal usernames, computer hostnames, and unnecessary unique identifiers have been redacted from supporting screenshots to protect sensitive information while preserving technical evidence.
+
+
+
+
+
 
 
 
